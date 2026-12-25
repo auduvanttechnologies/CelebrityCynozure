@@ -5,8 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
 <title>Celebrity Cynozure</title>
 <meta name="description" content="Guess today's celebrity one letter at a time. Every correct letter unlocks a clue.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Space+Mono:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="fonts/fonts.css">
 <style>
   :root{
     --bg:#0e0c15; --panel:#1a1724; --line:#2e2a3d; --ink:#f4efe6; --dim:#8d869e;
@@ -79,10 +78,10 @@
   .toast{position:fixed;top:70px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:9px 16px;border-radius:10px;font-weight:800;font-size:14px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:20}
   .toast.show{opacity:1}
   .howto li{margin:0 0 8px 18px;color:#cfc8db;font-size:15px;line-height:1.4}
-  .ad-slot{display:none} /* reserved for Zawadi Media placement */
 </style>
 </head>
 <body>
+<script src="count.js" data-page="celebritycynozure"></script>
 <div class="app">
   <header>
     <button class="icon-btn" id="helpBtn" aria-label="How to play">?</button>
@@ -114,8 +113,6 @@
     <input id="solveInput" placeholder="Know it? Type the full name…" autocomplete="off" autocapitalize="words" enterkeyhint="go">
     <button class="btn" id="solveBtn">Solve</button>
   </div>
-
-  <div class="ad-slot" id="zawadi-slot"></div>
 
   <div class="keyboard" id="keyboard"></div>
 </div>
@@ -377,7 +374,7 @@ function shareText(){
   const label = state.mode === 'daily' ? `#${state.day + 1}` : '(practice)';
   const res = state.status === 'won' ? `✅ ${MAX_WRONG - state.wrong}❤️ left` : '❌';
   const clues = state.status === 'won' ? ` · ${unlocked()}/${celeb().clues.length} clues` : '';
-  return `Spotlight ${label} ${res}${clues}\n${state.history.map(h=>EMOJI[h]).join('')}\n${location.href.split('#')[0]}`;
+  return `Celebrity Cynozure ${label} ${res}${clues}\n${state.history.map(h=>EMOJI[h]).join('')}\n${location.href.split('#')[0]}`;
 }
 function renderStats(){
   const st = store.get('spot_stats', {played:0,wins:0,streak:0,max:0});
